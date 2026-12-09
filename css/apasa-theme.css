@@ -18,7 +18,7 @@
 .asm3-adoptable-item:hover { transform: translateY(-6px); }
 .asm3-adoptable-link { position: relative; display: flex; flex: 1; flex-direction: column; color: inherit; text-decoration: none; }
 .asm3-adoptable-thumbnail { width: calc(100% - 24px) !important; max-width: none !important; height: auto !important; aspect-ratio: 1 / 1; margin: 12px; display: block; object-fit: cover; object-position: center 15%; border-radius: 18px !important; }
-.asm3-adoptable-name { margin: 4px 0; padding: 0 18px; color: #111; font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive; font-size: 30px; font-weight: 400; line-height: 1.15; }
+.asm3-adoptable-name { margin: 4px 0; padding: 0 18px; color: #111; font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", "Trebuchet MS", Arial, sans-serif; font-size: 30px; font-weight: 400; line-height: 1.15; }
 .asm3-adoptable-tagline { display: none !important; }
 .apasa-extra { display: flex; flex: 1; flex-direction: column; padding: 0 20px 20px; }
 .apasa-breed { height: 56px; min-height: 56px; margin: 4px 0 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--apasa-orange); font-size: 18px; font-weight: 700; line-height: 1.3; }
@@ -36,8 +36,8 @@
 .apasa-sort-field { display: grid; gap: 4px; }
 .apasa-sort-label { color: #666; font-size: 12px; font-weight: 800; line-height: 1.2; }
 .apasa-toolbar input:focus, .apasa-toolbar select:focus, .apasa-clear:focus-visible { border-color: var(--apasa-orange); outline: 3px solid rgba(245, 163, 0, 0.2); }
-.apasa-clear { border-color: var(--apasa-green); color: #fff; background: var(--apasa-green); cursor: pointer; font-weight: 700; }
-.apasa-clear:hover { background: var(--apasa-green-dark); }
+.apasa-clear { border-color: var(--apasa-orange); color: #111; background: var(--apasa-orange); cursor: pointer; font-weight: 700; }
+.apasa-clear:hover { border-color: var(--apasa-orange-dark); background: var(--apasa-orange-dark); }
 .apasa-results { margin-top: 12px; color: #666; font-size: 14px; font-weight: 700; }
 .apasa-empty { margin-top: 18px; padding: 24px; color: #666; text-align: center; }
 .apasa-intro { max-width: 1120px; margin: 0 auto 24px; padding: 28px 28px 8px; box-sizing: border-box; color: var(--apasa-text); text-align: center; }
