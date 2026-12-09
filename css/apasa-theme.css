@@ -41,7 +41,7 @@
 .apasa-results { margin-top: 12px; color: #666; font-size: 14px; font-weight: 700; }
 .apasa-empty { margin-top: 18px; padding: 24px; color: #666; text-align: center; }
 .apasa-intro { max-width: 1120px; margin: 0 auto 24px; padding: 28px 28px 8px; box-sizing: border-box; color: var(--apasa-text); text-align: center; }
-.apasa-intro h1 { margin: 0 0 34px; color: #171717; font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive; font-size: clamp(30px, 4vw, 44px); font-weight: 700; line-height: 1.15; }
+.apasa-intro h1 { margin: 0 0 34px; color: #171717; font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", "Trebuchet MS", Arial, sans-serif; font-size: clamp(30px, 4vw, 44px); font-weight: 700; line-height: 1.15; }
 .apasa-intro h1::before { content: "🐾"; margin-right: 14px; font-size: .8em; }
 .apasa-intro-main { margin: 0 0 18px; font-size: 17px; font-weight: 600; line-height: 1.55; text-align: left; }
 .apasa-intro-interest { margin: 0 0 4px; color: var(--apasa-orange); font-size: 18px; font-weight: 800; }
