@@ -476,6 +476,38 @@
         countryContainer.insertAdjacentElement("afterend", paymentContainer);
         paymentContainer.insertAdjacentElement("afterend", contributionContainer);
       }
+      if (payment && paymentContainer) {
+        const [onlineHint, bankHint] = {
+          en: [
+            "Once you have submitted this form, you will be provided with the payment link.",
+            "Once you have submitted this form, you will receive an email with instructions for making your payment."
+          ],
+          es: [
+            "Una vez enviado el formulario, verás el enlace para realizar el pago.",
+            "Una vez enviado el formulario, recibirás un correo electrónico con las instrucciones para realizar el pago."
+          ],
+          de: [
+            "Nach dem Absenden des Formulars wird Ihnen der Zahlungslink angezeigt.",
+            "Nach dem Absenden des Formulars erhalten Sie eine E-Mail mit Anweisungen zur Zahlung."
+          ]
+        }[lang];
+        const hint = document.createElement("p");
+        hint.id = "apasa-payment-method-hint";
+        hint.setAttribute("role", "status");
+        Object.assign(hint.style, { margin: "4px 0 14px", fontSize: "0.9rem", color: "#171717" });
+        paymentContainer.insertAdjacentElement("afterend", hint);
+        const descriptionIds = [payment.getAttribute("aria-describedby"), hint.id].filter(Boolean);
+        payment.setAttribute("aria-describedby", descriptionIds.join(" "));
+        const updatePaymentHint = () => {
+          const selection = payment.value.trim();
+          const method = selection ? `${selection} ${payment.selectedOptions[0]?.textContent || ""}` : "";
+          hint.textContent = /paypal|card|tarjeta|karte/i.test(method) ? onlineHint
+            : /bank|transfer|überweisung/i.test(method) ? bankHint : "";
+          hint.hidden = !hint.textContent;
+        };
+        payment.addEventListener("change", updatePaymentHint);
+        updatePaymentHint();
+      }
       if (payment && contribution && contributionContainer) {
         const notice = document.createElement("div");
         notice.className = "apasa-bank-charge-notice";
