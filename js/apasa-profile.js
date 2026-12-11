@@ -260,6 +260,27 @@
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-language]").forEach(element => { element.style.display = element.dataset.language === lang ? "block" : "none"; });
   document.querySelectorAll("[data-i18n]").forEach(element => { const value = element.dataset[lang]; if (value) element.textContent = value; });
+  const note = document.querySelector(`.apasa-note[data-language="${lang}"]`);
+  if (note) {
+    const heading = note.closest(".apasa-section")?.querySelector("h2");
+    if (heading) heading.textContent = { en: "Good to know", es: "Conviene saber", de: "Gut zu wissen" }[lang];
+    const lines = note.innerText.split(/[·•\r\n]+/).map(s => s.trim().replace(/^[-–]\s+/, "")).filter(Boolean);
+    if (lines.length) {
+      const list = document.createElement("ul");
+      list.style.cssText = "margin:0;padding-left:1.25em;list-style:disc;font-size:1.1em;line-height:1.5";
+      for (const line of lines) {
+        const item = document.createElement("li");
+        item.style.color = "var(--orange, #f5a300)";
+        if (list.childElementCount) item.style.marginTop = "0.45em";
+        const text = document.createElement("span");
+        text.style.color = "var(--text, #444)";
+        text.textContent = line;
+        item.append(text);
+        list.append(item);
+      }
+      note.replaceChildren(list);
+    }
+  }
   loadBreedTranslations();
   addSizeFact();
   configureFacts();
