@@ -361,6 +361,20 @@
   const pdfTooltip = document.querySelector('input[data-name^="PDFUpload_"]')?.closest(".asm-onlineform-tr")?.querySelector(".asm-onlineform-tooltip");
   if (formId !== 52 && pdfTooltip && words.pdfHelp) pdfTooltip.textContent = words.pdfHelp;
   if (formId === 52) {
+    if (lang === "es") {
+      const helpTranslations = new Map([
+        ["a driving license is essential for this role", "Es imprescindible tener un permiso de conducir para este puesto."],
+        ["please choose which of these languages you speak. spanish and english are essential for this role", "Selecciona los idiomas que hablas. Para este puesto es imprescindible hablar español e inglés."],
+        ["please describe relevant experience that you think would make you suitable for this role", "Describe la experiencia que consideras relevante para este puesto."],
+        ["please write here any additional information you believe relevant to your application", "Escribe aquí cualquier información adicional que consideres relevante para tu solicitud."],
+        ["you may optionally attach your cv in pdf format", "Si lo deseas, puedes adjuntar tu currículum en formato PDF."],
+      ]);
+      document.querySelectorAll(".asm-onlineform-tooltip").forEach(note => {
+        const key = note.textContent.trim().toLowerCase().replace(/\s+/g, " ").replace(/\.$/, "");
+        const translation = helpTranslations.get(key);
+        if (translation) note.textContent = translation;
+      });
+    }
     const pdfInput = document.querySelector("input.asm-onlineform-pdf");
     if (pdfInput) {
       pdfInput.classList.add("apasa-native-file");
