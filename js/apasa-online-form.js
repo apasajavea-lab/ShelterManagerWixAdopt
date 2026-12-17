@@ -25,11 +25,9 @@
       },
       jobApplication: {
         title: "Apply to Join the APASA Team",
-        intro: "Thank you for your interest in working with APASA. Please <a href=\"https://service.sheltermanager.com/asmservice?account=apasa&amp;method=document_repository&amp;mediaid=2983\" target=\"_blank\" rel=\"noopener\">view the full job description</a> before completing the application below. You may optionally attach your CV in PDF format. Fields marked with an asterisk are required.",
+        intro: "Thank you for your interest in working with APASA. Please <a href=\"https://service.sheltermanager.com/asmservice?account=apasa&amp;method=document_repository&amp;mediaid=3231\" target=\"_blank\" rel=\"noopener\">view the full job description</a> before completing the application below. You may optionally attach your CV in PDF format. Fields marked with an asterisk are required.",
         submit: "Submit Application",
         labels: { position: "Position applied for", townlive: "Town where you live", legalwork: "Are you legally entitled to work in Spain?", drivinglicense: "Do you have a valid driving licence?", owntransport: "Do you have your own transport?", languages: "Languages spoken", relevantexperience: "Relevant employment or animal-care experience", whywork: "Why would you like to work for APASA?", additionalinfo: "Additional information", available: "When would you be available to start?", pdfupload: "Attach your CV in PDF format" },
-        tooltips: { languages: "Please select the languages you speak.", relevantexperience: "Please describe the relevant experience that you believe makes you suitable for this role.", additionalinfo: "Please include any additional information you believe is relevant to your application." },
-        positions: ["Dog Care Assistant – Part Time"],
         languages: ["English", "Spanish", "German", "Dutch", "French"],
         yesNo: ["No", "Yes"],
         pdfHelp: "You may optionally attach your CV in PDF format.",
@@ -96,11 +94,9 @@
       },
       jobApplication: {
         title: "Solicitud de empleo",
-        intro: "Gracias por tu interés en trabajar con APASA. Consulta la <a href=\"https://service.sheltermanager.com/asmservice?account=apasa&amp;method=document_repository&amp;mediaid=2984\" target=\"_blank\" rel=\"noopener\">descripción completa del puesto</a> antes de completar la solicitud. Puedes adjuntar opcionalmente tu currículum en formato PDF. Los campos marcados con un asterisco son obligatorios.",
+        intro: "Gracias por tu interés en trabajar con APASA. Consulta la <a href=\"https://service.sheltermanager.com/asmservice?account=apasa&amp;method=document_repository&amp;mediaid=3230\" target=\"_blank\" rel=\"noopener\">descripción completa del puesto</a> antes de completar la solicitud. Puedes adjuntar opcionalmente tu currículum en formato PDF. Los campos marcados con un asterisco son obligatorios.",
         submit: "Enviar solicitud",
         labels: { position: "Puesto solicitado", townlive: "Localidad donde resides", legalwork: "¿Tienes derecho legal a trabajar en España?", drivinglicense: "¿Tienes un permiso de conducir válido?", owntransport: "¿Dispones de transporte propio?", languages: "Idiomas que hablas", relevantexperience: "Experiencia laboral o en el cuidado de animales", whywork: "¿Por qué te gustaría trabajar para APASA?", additionalinfo: "Información adicional", available: "¿Cuándo podrías empezar?", pdfupload: "Adjunta tu currículum en formato PDF" },
-        tooltips: { languages: "Selecciona los idiomas que hablas.", relevantexperience: "Describe la experiencia relevante que consideres que te hace adecuado/a para este puesto.", additionalinfo: "Incluye cualquier información adicional que consideres relevante para tu solicitud." },
-        positions: ["Cuidador/a de perros – Jornada parcial"],
         languages: ["Inglés", "Español", "Alemán", "Neerlandés", "Francés"],
         yesNo: ["No", "Sí"],
         pdfHelp: "Puedes adjuntar opcionalmente tu currículum en formato PDF.",
@@ -340,7 +336,14 @@
   translateOptions('select[name^="reason_"]', words.reasons);
   translateOptions('select[name^="lookingforsex_"]', words.sexes || []);
   translateOptions('select[name^="size_"]', words.sizes || []);
-  translateOptions('select[name^="Position_"]', words.positions || []);
+  if (formId === 52 && lang === "es") {
+    document.querySelectorAll('select[name^="Position_"] option').forEach(option => {
+      if (/^shift leader\s*[-–—]\s*part time$/i.test(option.textContent.trim())) {
+        if (!option.hasAttribute("value")) option.value = option.textContent.trim();
+        option.textContent = "Responsable de turno – Jornada parcial";
+      }
+    });
+  }
   translateOptions('select[data-name^="Languages_"]', words.languages || []);
   if (!isSponsorshipForm) {
     translateOptions('select[name^="Duration_"]', words.durations || []);
@@ -356,14 +359,8 @@
     });
   }
   const pdfTooltip = document.querySelector('input[data-name^="PDFUpload_"]')?.closest(".asm-onlineform-tr")?.querySelector(".asm-onlineform-tooltip");
-  if (pdfTooltip && words.pdfHelp) pdfTooltip.textContent = words.pdfHelp;
+  if (formId !== 52 && pdfTooltip && words.pdfHelp) pdfTooltip.textContent = words.pdfHelp;
   if (formId === 52) {
-    document.querySelectorAll(".asm-onlineform-tr").forEach(row => {
-      const field = row.querySelector("[name], [data-name]");
-      const base = String(field?.name || field?.dataset?.name || "").replace(/_\d+$/, "").toLowerCase();
-      const tooltip = row.querySelector(".asm-onlineform-tooltip");
-      if (tooltip && words.tooltips?.[base]) tooltip.textContent = words.tooltips[base];
-    });
     const pdfInput = document.querySelector("input.asm-onlineform-pdf");
     if (pdfInput) {
       pdfInput.classList.add("apasa-native-file");
